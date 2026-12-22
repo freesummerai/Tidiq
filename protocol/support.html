@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#090B0E" />
+    <title>Tidiq — Support</title>
+    <style>
+      :root {
+        --bg: #090B0E;
+        --surface: #13171D;
+        --surface-alt: #1A2028;
+        --border: #252D38;
+        --text-primary: #F4F7FA;
+        --text-body: #CFD6E0;
+        --text-muted: #8B95A5;
+        --accent: #55E3BE;
+        --accent-strong: #7EF0D2;
+      }
+      * { box-sizing: border-box; }
+      html {
+        background: var(--bg);
+        color: var(--text-primary);
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text-body);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 15px;
+        line-height: 1.68;
+        font-variant-numeric: tabular-nums;
+      }
+      .page {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: max(28px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(48px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+      }
+      header {
+        padding-bottom: 20px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .eyebrow {
+        display: inline-block;
+        padding: 4px 10px;
+        margin-bottom: 12px;
+        border-radius: 999px;
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+      h1 {
+        margin: 0 0 10px;
+        color: var(--text-primary);
+        font-size: clamp(26px, 6vw, 34px);
+        line-height: 1.18;
+        letter-spacing: -0.01em;
+      }
+      .meta {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 14px;
+      }
+      section {
+        margin: 28px 0;
+        scroll-margin-top: 24px;
+      }
+      h2 {
+        margin: 0 0 12px;
+        color: var(--text-primary);
+        font-size: 19px;
+        line-height: 1.3;
+      }
+      p { margin: 0 0 12px; }
+      ul {
+        margin: 0 0 14px;
+        padding-left: 20px;
+      }
+      li { margin: 6px 0; }
+      strong {
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        overflow-wrap: anywhere;
+      }
+      a:hover { color: var(--accent-strong); }
+      .contact-card {
+        padding: 18px;
+        border-radius: 16px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+      }
+      .contact-card p:last-child { margin-bottom: 0; }
+      .email-pill {
+        display: inline-block;
+        margin: 8px 0 12px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        color: var(--accent);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .email-pill:hover {
+        border-color: var(--accent-strong);
+        color: var(--accent-strong);
+      }
+      .faq-item {
+        padding: 16px;
+        margin: 12px 0;
+        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+      }
+      .faq-item h3 {
+        margin: 0 0 8px;
+        color: var(--text-primary);
+        font-size: 16px;
+        line-height: 1.35;
+      }
+      .faq-item p:last-child { margin-bottom: 0; }
+      footer {
+        margin-top: 36px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        color: var(--text-muted);
+        font-size: 13px;
+      }
+      footer nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <span class="eyebrow">Tidiq · On-Device Photo Library Organizer</span>
+        <h1>Support</h1>
+        <p class="meta">Help for Tidiq on iPhone and iPad · Developer: Zhengdong Cheng</p>
+      </header>
+
+      <section id="contact">
+        <h2>Contact Support</h2>
+        <div class="contact-card">
+          <p>Need help with photo scanning, album filing, or Tidiq Pro subscriptions? Email our support team directly:</p>
+          <a class="email-pill" href="mailto:free.summer.dev@gmail.com">free.summer.dev@gmail.com</a>
+          <p>To help us resolve your question faster, please include your anonymous <strong>Support ID</strong> (open Tidiq → <strong>Settings</strong> → tap <strong>Support ID</strong> to copy), your iOS version, and a short description of the issue. Never email personal photos unless specifically requested.</p>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <h3>Are my photos or videos ever uploaded to a server?</h3>
+          <p>No. Tidiq analyzes similar photos, screenshots, and video duplicates <strong>100% on your device</strong> using Apple PhotoKit, Vision, and AVFoundation. Your photos, videos, thumbnails, OCR text, and local identifiers never leave your iPhone or iPad.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Can I recover photos after confirming cleanup?</h3>
+          <p>Yes. Confirmed deletions require your approval on the native iOS system dialog and move items to <strong>Apple Photos → Albums → Recently Deleted</strong>, where iOS typically keeps them recoverable for up to 30 days. Note that if iCloud Photos is enabled, deletions sync across devices signed into the same Apple Account.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Why are Favorites, Edited, RAW, or Live Photos not auto-selected?</h3>
+          <p>To prevent accidental loss of treasured memories, Tidiq automatically protects Favorites, Edited photos, RAW/ProRAW assets, and Live Photos from cleanup candidates and always keeps at least one photo in every similarity group.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How do I restore my Tidiq Pro subscription?</h3>
+          <p>Open Tidiq → <strong>Settings</strong> → tap <strong>Restore Purchases</strong> (also available on the Pro screen and onboarding). Make sure your device is signed into the same Apple Account used for the original purchase.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How do I manage, cancel, or request a refund for a subscription?</h3>
+          <p>Subscriptions are managed through Apple: go to <strong>iOS Settings → Apple Account → Subscriptions → Tidiq</strong>. Uninstalling the App does not automatically cancel an active subscription. For refund requests, visit Apple’s official portal at <a href="https://reportaproblem.apple.com">https://reportaproblem.apple.com</a>.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Do I need to create or delete an account?</h3>
+          <p>No. Tidiq does not require or support user account registration or sign-in. Local scan indexes and review drafts stay exclusively in your device sandbox—you can clear temporary cache or reset drafts in Settings, and uninstalling Tidiq removes all local app data from your device.</p>
+        </div>
+      </section>
+
+      <section id="legal">
+        <h2>Legal &amp; Privacy Documents</h2>
+        <ul>
+          <li><a href="./privacy-policy.html">Privacy Policy</a> — 100% on-device media processing &amp; minimal anti-fraud data disclosures</li>
+          <li><a href="./terms-of-service.html">Terms of Use (EULA)</a> — license, deletion safeguards, auto-renewable subscriptions &amp; Apple terms</li>
+        </ul>
+      </section>
+
+      <footer>
+        <nav aria-label="Tidiq legal links">
+          <a href="./privacy-policy.html">Privacy Policy</a>
+          <a href="./terms-of-service.html">Terms of Use</a>
+          <a href="./support.html">Support</a>
+        </nav>
+        <p>© 2026 ChengZhengdong · Tidiq (iOS) · <a href="mailto:free.summer.dev@gmail.com">free.summer.dev@gmail.com</a></p>
+      </footer>
+    </main>
+  </body>
+</html>
