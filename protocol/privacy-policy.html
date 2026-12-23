@@ -212,14 +212,14 @@
               </tr>
               <tr>
                 <td><strong>Coarse Location, Product Interaction &amp; Advertising Data</strong></td>
-                <td>Approximate region/IP-derived coarse location, ad impressions, ad interactions, and ad performance metrics processed by Google AdMob for free-tier users (never your photo EXIF GPS locations)</td>
-                <td>Third-Party Advertising and Analytics (free tier only; disabled for Tidiq Pro subscribers)</td>
+                <td>Approximate region/IP-derived coarse location, pseudonymous in-app feature funnel interactions (Firebase Analytics / GA4 and daily local tool count aggregates), and ad impressions/interactions processed by Google AdMob for free-tier users (never your photos, filenames, or EXIF GPS locations)</td>
+                <td>Analytics and Third-Party Advertising (advertising disabled for Tidiq Pro subscribers)</td>
                 <td>Not Linked to You · Used for Tracking only with your ATT/UMP consent</td>
               </tr>
               <tr>
                 <td><strong>Diagnostics (Crash &amp; Performance Data)</strong></td>
-                <td>SDK crash logs and ad/network load diagnostics processed by Google Mobile Ads SDK</td>
-                <td>App Functionality and Analytics (SDK stability)</td>
+                <td>Pseudonymous crash stack traces and app/SDK stability diagnostics processed by Firebase Crashlytics and Google Mobile Ads SDK</td>
+                <td>App Functionality and Analytics (app &amp; SDK stability)</td>
                 <td>Not Linked to You · Not Used for Tracking</td>
               </tr>
               <tr>
@@ -248,7 +248,8 @@
         <p>Tidiq uses zero cloud AI media providers. Only the following service providers support the app’s operation (aligned 1:1 with the linked iOS binary and <code>PrivacyInfo.xcprivacy</code>):</p>
         <ul>
           <li><strong>Apple App Store and StoreKit 2:</strong> Processes all auto-renewable subscriptions, free-trial eligibility, billing, renewals, Restore Purchases, and refund requests under Apple’s privacy and payment terms.</li>
-          <li><strong>Amazon Web Services (AWS):</strong> Hosts our lightweight public remote-configuration/notice endpoints and our encrypted anti-fraud trial-eligibility ledger (<code>device_id_hash</code> and Apple transaction metadata only; zero photos or videos).</li>
+          <li><strong>Amazon Web Services (AWS):</strong> Hosts our lightweight public remote-configuration/notice endpoints, encrypted anti-fraud trial-eligibility and subscription status ledger, and pseudonymous daily local-tool usage aggregates (HMAC-hashed device identifiers and non-media counters only; zero photos or videos).</li>
+          <li><strong>Google Firebase (Firebase Analytics &amp; Firebase Crashlytics):</strong> Collects pseudonymous, zero-PII app interaction events (such as onboarding, cleanup flow completion buckets, paywall/ad funnel events) and release crash diagnostics so we can improve reliability and user experience. Firebase never receives your photos, videos, filenames, OCR text, Apple Photos asset identifiers, or personal contact details, and honors your UMP/ATT consent preferences.</li>
           <li><strong>Google AdMob and Google User Messaging Platform (UMP):</strong> Delivers App Open, Interstitial, optional opt-in Rewarded, and Native ads to free-tier users (disabled for active Tidiq Pro subscribers). Google never receives your photos, videos, thumbnails, or local photo library metadata. In the EEA, UK, and Switzerland, Tidiq resolves UMP consent before requesting Apple App Tracking Transparency (ATT); if you decline personalized consent or deny ATT, Tidiq skips tracking and requests strictly non-personalized ads (<code>npa=1</code>). Where required by law, you can revisit your ad consent choices anytime in <strong>Tidiq Settings → Ad Privacy Options</strong>. Learn more in <a href="https://policies.google.com/technologies/partner-sites">Google’s Partner Sites Privacy Policy</a>.</li>
         </ul>
       </section>
