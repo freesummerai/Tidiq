@@ -173,14 +173,14 @@
           <li><strong>Zero Cloud Uploads:</strong> Tidiq never uploads, transmits, copies, or shares your photos, videos, thumbnails, perceptual hashes, Vision aesthetics scores, facial features, or local asset identifiers to our servers or any third party.</li>
           <li><strong>Ephemeral In-Memory OCR:</strong> Local text classification (such as identifying receipts or documents) runs transiently in memory on your device; raw recognized text is never persisted to disk, logs, or external services.</li>
           <li><strong>Protected Local Storage:</strong> Local scan indexes and review drafts are stored exclusively inside the iOS app sandbox with iCloud/iTunes backup exclusion enabled (<code>isExcludedFromBackup = true</code>).</li>
-          <li><strong>No Automatic iCloud Originals Download:</strong> Background scanning works with local thumbnails and metadata and does not automatically download full-resolution iCloud Photos originals.</li>
+          <li><strong>No Automatic iCloud Originals Download:</strong> Background scanning and optional local HEVC video compression operate strictly offline on locally stored media and cached thumbnails without downloading full-resolution iCloud originals. When viewing or comparing an iCloud-only photo, Tidiq optionally fetches only a screen-sized preview (capped at 1,600 px, defaulting to Wi-Fi Only and configurable in Settings) directly from Apple’s PhotoKit on your device; iCloud-only videos can be reviewed and removed via native iOS confirmation without downloading video originals.</li>
           <li><strong>Device Storage Display:</strong> Tidiq reads your device’s available storage capacity locally via Apple’s public disk-space APIs solely to display your on-device available space indicator inside the app; this metric stays on your device.</li>
         </ul>
       </section>
 
       <section id="data-collected">
         <h2>3. Limited Non-Media Information We Process</h2>
-        <p>Tidiq does not require or offer user accounts. To keep subscription free trials fair and deliver lightweight public app configuration, Tidiq exchanges only the minimal non-media data summarized below (1:1 aligned with our App Store Privacy Nutrition Label and in-app <code>PrivacyInfo.xcprivacy</code>):</p>
+        <p>Tidiq does not require or offer user accounts. To verify one-time Non-Consumable lifetime unlocks, support Offer Codes, and deliver lightweight public app configuration, Tidiq exchanges only the minimal non-media data summarized below (1:1 aligned with our App Store Privacy Nutrition Label and in-app <code>PrivacyInfo.xcprivacy</code>):</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -201,7 +201,7 @@
               <tr>
                 <td><strong>Purchase History</strong></td>
                 <td>Apple StoreKit 2 signed transaction JWS (<code>original_transaction_id</code>, <code>transaction_id</code>, <code>product_id</code>)</td>
-                <td>App Functionality: verify subscription entitlement, enforce one 3-day yearly free trial per subscription chain, and handle Apple refund inquiries</td>
+                <td>App Functionality: verify one-time Non-Consumable lifetime unlocks and Offer Code redemptions, and handle Apple refund inquiries</td>
                 <td>Not Linked to You · Not Used for Tracking</td>
               </tr>
               <tr>
@@ -247,8 +247,8 @@
         <h2>5. Service Providers &amp; Advertising Controls (1:1 Aligned With the iOS App)</h2>
         <p>Tidiq uses zero cloud AI media providers. Only the following service providers support the app’s operation (aligned 1:1 with the linked iOS binary and <code>PrivacyInfo.xcprivacy</code>):</p>
         <ul>
-          <li><strong>Apple App Store and StoreKit 2:</strong> Processes all auto-renewable subscriptions, free-trial eligibility, billing, renewals, Restore Purchases, and refund requests under Apple’s privacy and payment terms.</li>
-          <li><strong>Amazon Web Services (AWS):</strong> Hosts our lightweight public remote-configuration/notice endpoints, encrypted anti-fraud trial-eligibility and subscription status ledger, and pseudonymous daily local-tool usage aggregates (HMAC-hashed device identifiers and non-media counters only; zero photos or videos).</li>
+          <li><strong>Apple App Store and StoreKit 2:</strong> Processes all one-time Non-Consumable lifetime unlocks (Individual and Family Sharing), Offer Code redemptions, Restore Purchases, and refund requests under Apple’s privacy and payment terms.</li>
+          <li><strong>Amazon Web Services (AWS):</strong> Hosts our lightweight public remote-configuration/notice endpoints, encrypted anti-fraud purchase/entitlement status ledger, and pseudonymous daily local-tool usage aggregates (HMAC-hashed device identifiers and non-media counters only; zero photos or videos).</li>
           <li><strong>Google Firebase (Firebase Analytics &amp; Firebase Crashlytics):</strong> Collects pseudonymous, zero-PII app interaction events (such as onboarding, cleanup flow completion buckets, paywall/ad funnel events) and release crash diagnostics so we can improve reliability and user experience. Firebase never receives your photos, videos, filenames, OCR text, Apple Photos asset identifiers, or personal contact details, and honors your UMP/ATT consent preferences.</li>
           <li><strong>Google AdMob and Google User Messaging Platform (UMP):</strong> Delivers App Open, Interstitial, optional opt-in Rewarded, and Native ads to free-tier users (disabled for active Tidiq Pro subscribers). Google never receives your photos, videos, thumbnails, or local photo library metadata. In the EEA, UK, and Switzerland, Tidiq resolves UMP consent before requesting Apple App Tracking Transparency (ATT); if you decline personalized consent or deny ATT, Tidiq skips tracking and requests strictly non-personalized ads (<code>npa=1</code>). Where required by law, you can revisit your ad consent choices anytime in <strong>Tidiq Settings → Ad Privacy Options</strong>. Learn more in <a href="https://policies.google.com/technologies/partner-sites">Google’s Partner Sites Privacy Policy</a>.</li>
         </ul>
@@ -256,13 +256,13 @@
 
       <section id="apple-refunds">
         <h2>6. Apple App Store Refund Requests and Consumption Information</h2>
-        <p>We do not sell or share your personal information with third parties for their direct marketing. When Apple sends us a refund request relating to an in-app subscription purchase, we may disclose limited, non-media transaction and entitlement status information to Apple strictly as necessary for purchase verification, fraud prevention, and refund-request processing.</p>
+        <p>We do not sell or share your personal information with third parties for their direct marketing. When Apple sends us a refund request relating to an in-app purchase, we may disclose limited, non-media transaction and entitlement status information to Apple strictly as necessary for purchase verification, fraud prevention, and refund-request processing.</p>
         <p><strong>Withdrawing Authorization:</strong> You may contact us by email at <a href="mailto:free.summer.dev@gmail.com">free.summer.dev@gmail.com</a> (providing your anonymous <strong>Support ID</strong>) to withdraw or stop authorization for sharing consumption information with Apple for refund-request processing. Once recorded, we will not submit new consumption information for that purpose; withdrawal does not affect lawful processing carried out beforehand.</p>
       </section>
 
       <section id="retention-security">
         <h2>7. Data Retention &amp; Security</h2>
-        <p>Local scan caches and drafts remain on your device only while the app is installed and are protected with iOS file protection (<code>completeUntilFirstUserAuthentication</code>) and backup exclusion. Server-side pseudonymous anti-fraud records (<code>device_id_hash</code> and Apple transaction IDs) are encrypted at rest on AWS and retained only as long as necessary to enforce one-time free trial integrity, verify Apple refund requests, and satisfy legal or accounting obligations.</p>
+        <p>Local scan caches and drafts remain on your device only while the app is installed and are protected with iOS file protection (<code>completeUntilFirstUserAuthentication</code>) and backup exclusion. Server-side pseudonymous anti-fraud records (<code>device_id_hash</code> and Apple transaction IDs) are encrypted at rest on AWS and retained only as long as necessary to verify purchase/entitlement integrity, respond to Apple refund requests, and satisfy legal or accounting obligations.</p>
       </section>
 
       <section id="your-rights">
