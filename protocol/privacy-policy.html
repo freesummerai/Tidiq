@@ -153,7 +153,7 @@
       <header>
         <span class="eyebrow">Tidiq · 100% On-Device Privacy</span>
         <h1>Privacy Policy</h1>
-        <p class="meta">Effective Date: December 22, 2026 · Developer: Zhengdong Cheng · App: Tidiq (iOS)</p>
+        <p class="meta">Effective Date: December 23, 2026 · Developer: Zhengdong Cheng · App: Tidiq (iOS)</p>
       </header>
 
       <div class="callout">
@@ -163,7 +163,7 @@
       <section id="overview">
         <h2>1. Overview and General Audience (4+)</h2>
         <p>This Privacy Policy explains how <strong>Tidiq</strong> (developed and operated by <strong>Zhengdong Cheng</strong>, “we”, “us”, or “our”) handles information when you use the Tidiq iOS application (Bundle ID: <code>com.freesummer.cleanup</code>). Tidiq is a general-audience photo and video library organization utility suitable for ages 4+.</p>
-        <p>We do not sell your personal information, do not track you across apps or websites owned by other companies, and do not link any server-side anti-fraud records to your real-world identity.</p>
+        <p>We do not sell your personal information and do not link any server-side anti-fraud or advertising records to your real-world identity. For free-tier users, Tidiq integrates Google AdMob with Apple’s App Tracking Transparency (ATT) and Google’s User Messaging Platform (UMP) consent controls so you always control personalized vs. non-personalized ads (and Tidiq Pro subscribers see zero ads).</p>
       </section>
 
       <section id="on-device-media">
@@ -205,9 +205,21 @@
                 <td>Not Linked to You · Not Used for Tracking</td>
               </tr>
               <tr>
-                <td><strong>Device ID (Pseudonymous)</strong></td>
-                <td>App-scoped random installation identifier stored in your device Keychain, converted server-side into an irreversible HMAC-SHA256 digest (<code>device_id_hash</code>)</td>
-                <td>App Functionality (Fraud Prevention &amp; Security): prevent duplicate claims of the one-time 3-day free trial on the same device</td>
+                <td><strong>Device ID (Pseudonymous &amp; Advertising)</strong></td>
+                <td>App-scoped Keychain installation ID converted server-side into an irreversible HMAC-SHA256 digest (<code>device_id_hash</code>); for free-tier ad delivery, Google AdMob may also access device/advertising identifiers (IDFA only if you grant UMP consent where applicable and Apple ATT permission)</td>
+                <td>App Functionality (Fraud Prevention &amp; Security), Third-Party Advertising, and Advertising Analytics</td>
+                <td>Not Linked to You · Used for Tracking only with your ATT/UMP consent</td>
+              </tr>
+              <tr>
+                <td><strong>Coarse Location, Product Interaction &amp; Advertising Data</strong></td>
+                <td>Approximate region/IP-derived coarse location, ad impressions, ad interactions, and ad performance metrics processed by Google AdMob for free-tier users (never your photo EXIF GPS locations)</td>
+                <td>Third-Party Advertising and Analytics (free tier only; disabled for Tidiq Pro subscribers)</td>
+                <td>Not Linked to You · Used for Tracking only with your ATT/UMP consent</td>
+              </tr>
+              <tr>
+                <td><strong>Diagnostics (Crash &amp; Performance Data)</strong></td>
+                <td>SDK crash logs and ad/network load diagnostics processed by Google Mobile Ads SDK</td>
+                <td>App Functionality and Analytics (SDK stability)</td>
                 <td>Not Linked to You · Not Used for Tracking</td>
               </tr>
               <tr>
@@ -232,11 +244,12 @@
       </section>
 
       <section id="service-providers">
-        <h2>5. Service Providers (1:1 Aligned With the iOS App)</h2>
-        <p>Tidiq does not include third-party advertising SDKs, analytics trackers, or cloud AI vendors. Only the following two service providers support the app’s core operation:</p>
+        <h2>5. Service Providers &amp; Advertising Controls (1:1 Aligned With the iOS App)</h2>
+        <p>Tidiq uses zero cloud AI media providers. Only the following service providers support the app’s operation (aligned 1:1 with the linked iOS binary and <code>PrivacyInfo.xcprivacy</code>):</p>
         <ul>
           <li><strong>Apple App Store and StoreKit 2:</strong> Processes all auto-renewable subscriptions, free-trial eligibility, billing, renewals, Restore Purchases, and refund requests under Apple’s privacy and payment terms.</li>
           <li><strong>Amazon Web Services (AWS):</strong> Hosts our lightweight public remote-configuration/notice endpoints and our encrypted anti-fraud trial-eligibility ledger (<code>device_id_hash</code> and Apple transaction metadata only; zero photos or videos).</li>
+          <li><strong>Google AdMob and Google User Messaging Platform (UMP):</strong> Delivers App Open, Interstitial, optional opt-in Rewarded, and Native ads to free-tier users (disabled for active Tidiq Pro subscribers). Google never receives your photos, videos, thumbnails, or local photo library metadata. In the EEA, UK, and Switzerland, Tidiq resolves UMP consent before requesting Apple App Tracking Transparency (ATT); if you decline personalized consent or deny ATT, Tidiq skips tracking and requests strictly non-personalized ads (<code>npa=1</code>). Where required by law, you can revisit your ad consent choices anytime in <strong>Tidiq Settings → Ad Privacy Options</strong>. Learn more in <a href="https://policies.google.com/technologies/partner-sites">Google’s Partner Sites Privacy Policy</a>.</li>
         </ul>
       </section>
 
